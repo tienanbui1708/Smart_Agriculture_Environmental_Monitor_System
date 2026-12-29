@@ -78,6 +78,7 @@ python -m unittest discover -s scripts/acceptance               # phân tích Gi
 - [Mini-server Raspberry Pi](services/mini-server/README.md)
 - [Mobile app Flutter](mobile/saems_app/README.md)
 - [Triển khai Internet và provisioning](docs/internet-and-provisioning.md)
+- [SSH vào Pi qua Tailscale](docs/ssh-access.md)
 - [Hiệu chuẩn LM393](docs/lm393-build-calibration-demo.md)
 - Biên bản nghiệm thu các đợt trước:
   [firmware mới](docs/new-firmware-device-server-app-acceptance.md),

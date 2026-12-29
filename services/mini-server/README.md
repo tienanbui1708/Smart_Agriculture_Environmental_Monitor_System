@@ -71,7 +71,8 @@ không tạo dòng trùng.
   trên Pi; không được ghi vào README, source hoặc commit Git.
 
 HTTPS cho app/API không đồng nghĩa với quyền SSH vào Pi. `Logs`, `Db` và
-`Services` trong script Windows vẫn cần đường SSH hợp lệ tới Pi.
+`Services` trong script Windows vẫn cần đường SSH hợp lệ tới Pi; cách cấp quyền cho
+máy mới nằm tại [ssh-access.md](../../docs/ssh-access.md).
 
 ## Demo server từ thư mục script chung
 
@@ -93,8 +94,8 @@ Set-Location 'E:\Code\C++\ESP32S3_SAEMS\Smart_Agriculture_Environmental_Monitor_
 ```
 
 `Check` và `Watch` dùng HTTPS nên laptop không cần chung Wi-Fi với Pi. Mặc
-định `Logs/Db/Services` dùng `admin@192.168.1.4`; có thể truyền `-PiHost`
-khi đã có địa chỉ Tailscale/SSH hợp lệ.
+định `Logs/Db/Services` dùng `admin@100.104.200.110` nên cần bật Tailscale;
+khi cùng LAN với Pi, có thể truyền `-PiHost <IP LAN của Pi>`.
 
 Luồng demo ba lớp và các terminal cần mở nằm tại
 [scripts/windows/RUN-DEMO.md](../../scripts/windows/RUN-DEMO.md).
@@ -251,7 +252,7 @@ python3 -m py_compile api.py mqtt_ingestor.py legacy_mqtt_ingestor.py mqtt_secur
 - Không commit `.env`, database, MQTT password file, `.venv` hoặc log.
 - Broker TCP 1883 cũ chỉ dành cho tương thích LAN; thiết bị mới dùng TLS 8443.
 - CORS không mở wildcard trong public mode.
-- Tailscale SSH hiện phụ thuộc ACL riêng; HTTPS vẫn hoạt động khi SSH bị từ chối.
+- SSH quản trị cần quyền mạng Tailscale và SSH key/mật khẩu; HTTPS hoạt động độc lập với SSH.
 - Trước khi thay service/config trên Pi phải sao lưu database và kiểm tra đường
   dẫn `/home/admin/saems-mini-server`.
 

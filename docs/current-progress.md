@@ -72,7 +72,8 @@ Lệnh chạy ngắn gọn cho ba thành phần:
 - LM393 vẫn disabled/null. Không gửi lệnh relay; chưa nghiệm thu cold power-cycle,
   offline FIFO qua mất điện, đổi Wi-Fi ESP32 hoặc sleep/wake/đo dòng.
 - REST provisioning còn nghe trên STA, chưa có owner authentication; BLE Just
-  Works cũng chưa xác thực owner/MITM. Tailscale SSH vẫn bị policy từ chối.
+  Works cũng chưa xác thực owner/MITM. Tailscale SSH khi đó bị policy từ chối;
+  từ 2026-12-29 đã SSH được bằng key, xem [ssh-access.md](ssh-access.md).
 - Báo cáo, backup flash và hash artifact:
   [new-firmware-device-server-app-acceptance.md](new-firmware-device-server-app-acceptance.md).
 
@@ -102,8 +103,8 @@ không dùng trạng thái firmware cũ của phiên đó thay cho trạng thái
   app Wi-Fi/4G nhận dữ liệu DHT20/BH1750 thật qua bộ nhận tương thích chỉ đọc.
   Không flash; BLE/AP trên firmware mới và power-cycle vẫn chưa nghiệm thu.
 - Bốn service Pi hiện active, gồm `saems-legacy-ingestor` đọc topic cũ;
-  firmware đang chạy vẫn dùng MQTT LAN. SSH Tailscale bị policy từ chối,
-  chưa thể coi quản trị từ xa đã hoàn tất dù HTTPS công khai hoạt động.
+  firmware đang chạy vẫn dùng MQTT LAN. SSH Tailscale khi đó bị policy từ chối
+  dù HTTPS công khai hoạt động; hiện đã dùng được, xem [ssh-access.md](ssh-access.md).
 
 Kết quả thực nghiệm và cách tự thử app:
 [hardware-app-acceptance-2026-10-04.md](hardware-app-acceptance-2026-10-04.md).

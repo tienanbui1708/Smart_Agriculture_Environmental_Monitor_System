@@ -101,6 +101,10 @@ App và ESP32 đi qua Tailscale Funnel (`https://admin.tailb1f0ba.ts.net`) là �
    tài khoản đó (Tailscale admin → Machines → Pi → Share), hoặc mời vào tailnet.
 2. Gửi public key SSH (`~/.ssh/id_ed25519.pub`) cho chủ repo để thêm vào
    `~/.ssh/authorized_keys` của user `admin` trên Pi.
-3. Thử: `ssh admin@100.104.200.110` rồi `scripts/linux/run_server.sh services`.
+3. Thử: `ssh admin@100.104.200.110` rồi `scripts/linux/run_server.sh services`
+   (Windows: `.\scripts\windows\run_server.ps1 -Action Services`).
+
+Hướng dẫn từng bước, fingerprint của Pi, cách thu hồi key và bảng lỗi:
+[docs/ssh-access.md](docs/ssh-access.md).
 
 Không dùng chung tài khoản Google/Tailscale của chủ tailnet.

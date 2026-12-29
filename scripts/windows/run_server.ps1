@@ -12,7 +12,7 @@ param(
     [ValidateSet('Check', 'Latest', 'Watch', 'Logs', 'Db', 'Services')]
     [string]$Action = 'Check',
     [string]$ApiBase = 'https://admin.tailb1f0ba.ts.net',
-    [string]$PiHost = '192.168.1.4',
+    [string]$PiHost = '100.104.200.110',
     [string]$PiUser = 'admin',
     [ValidateRange(1, 60)]
     [int]$IntervalSeconds = 2
@@ -78,7 +78,7 @@ switch ($Action) {
         Write-Host "Following MQTT, ingestor and API logs at $PiUser@$PiHost. Stop with Ctrl+C."
         Write-Host 'If SSH asks for the Pi password, type it and press Enter; password characters are hidden.'
         & ssh -o ConnectTimeout=10 "$PiUser@$PiHost" 'journalctl -u saems-mqtt -u saems-ingestor -u saems-legacy-ingestor -u saems-api -f -n 40 -o short-iso'
-        if ($LASTEXITCODE -ne 0) { throw "SSH log failed for $PiUser@$PiHost. Use LAN 192.168.1.4, or update the Tailscale SSH ACL before using 100.104.200.110." }
+        if ($LASTEXITCODE -ne 0) { throw "SSH log failed for $PiUser@$PiHost. Check that Tailscale is connected, or pass -PiHost <LAN IP>. See docs/ssh-access.md." }
     }
     'Db' {
         Write-Host "Watching SQLite rows at $PiUser@$PiHost. Stop with Ctrl+C."

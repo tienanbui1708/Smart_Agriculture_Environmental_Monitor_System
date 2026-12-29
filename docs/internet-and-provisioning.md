@@ -52,15 +52,11 @@ has not been performed, so reboot survival remains an acceptance test.
   Local export was explicitly approved; the file has restricted Windows ACL.
 
 This is a single-team prototype token, not multi-user RBAC. Rotate it if leaked.
-Remote administration is NOT yet accepted: an actual attempt to run
-ssh admin@100.104.200.110 returned
-"tailscale: tailnet policy does not permit you to SSH to this node".
-The earlier TCP port check did not prove SSH login authorization. The laptop
-and Pi appear online but have different node owners; the tailnet administrator
-must review both network access and Tailscale SSH rules for this user/node.
-No access policy was changed or bypassed during this test.
-See https://tailscale.com/docs/features/tailscale-ssh.
-After the owner grants access, repeat the actual SSH login from another network.
+Remote administration: SSH from the development laptop to admin@100.104.200.110
+over Tailscale was verified on 2026-12-29 with OpenSSH public-key login. The
+"tailnet policy does not permit you to SSH to this node" error recorded on
+2026-10-04 no longer occurs from that laptop. A new machine needs both tailnet
+network access and its own SSH key; see [ssh-access.md](ssh-access.md).
 SSH is not exposed by Funnel;
 dashboard/API public access does not grant shell or system configuration access.
 The public API supports telemetry reads and bounded pump commands; it does not

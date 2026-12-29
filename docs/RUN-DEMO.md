@@ -67,9 +67,10 @@ Nếu muốn xem từng lớp server, mở thêm terminal:
 .\scripts\windows\run_server.ps1 -Action Services
 ```
 
-`Watch` dùng HTTPS nên không cần SSH. `Logs`, `Db` và `Services` SSH vào Pi qua LAN
-`192.168.1.4`; khi được hỏi, nhập mật khẩu user `admin` (terminal không hiện ký tự).
-IP Tailscale `100.104.200.110` hiện bị tailnet ACL từ chối SSH, dù HTTPS vẫn hoạt động.
+`Watch` dùng HTTPS nên không cần SSH. `Logs`, `Db` và `Services` SSH vào Pi qua
+Tailscale (`admin@100.104.200.110`), nên laptop phải bật Tailscale. Nếu cùng LAN với Pi, có thể
+truyền `-PiHost <IP LAN của Pi>`. Máy chưa thêm SSH key sẽ được hỏi mật khẩu user `admin`
+(terminal không hiện ký tự). Cách cấp quyền cho máy mới: [ssh-access.md](ssh-access.md).
 
 ## 3. Demo offline bằng Wi-Fi AP
 

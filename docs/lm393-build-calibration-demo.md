@@ -203,8 +203,8 @@ journalctl -u saems-ingestor -n 30 --no-pager
 sqlite3 data/telemetry.db 'SELECT device_id,boot_id,seq,received_at FROM telemetry ORDER BY id DESC LIMIT 5;'
 ```
 
-Không chạy thêm API/ingestor thủ công khi systemd đang quản lý. SSH Tailscale
-từng bị policy từ chối; HTTPS hoạt động không tự cấp quyền quản trị Pi.
+Không chạy thêm API/ingestor thủ công khi systemd đang quản lý. Cách SSH vào Pi:
+[ssh-access.md](ssh-access.md); HTTPS hoạt động không tự cấp quyền quản trị Pi.
 
 ## 7. Build/chạy app
 

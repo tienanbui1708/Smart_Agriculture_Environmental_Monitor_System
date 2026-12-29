@@ -142,8 +142,9 @@ Muốn xem riêng từng lớp trên Pi:
 .\scripts\windows\run_server.ps1 -Action Services
 ```
 
-`Logs`, `Db` và `Services` dùng SSH, mặc định `admin@192.168.1.4`, nên laptop phải
-truy cập được LAN của Pi hoặc phải truyền `-PiHost` là địa chỉ SSH hợp lệ. Nếu SSH
+`Logs`, `Db` và `Services` dùng SSH, mặc định `admin@100.104.200.110`, nên laptop
+phải bật Tailscale, hoặc truyền `-PiHost <IP LAN của Pi>` khi cùng mạng LAN. Máy mới
+xem [ssh-access.md](../../docs/ssh-access.md). Nếu SSH
 lỗi nhưng `Watch` vẫn có dữ liệu thì HTTPS Internet vẫn hoạt động bình thường.
 
 ### Terminal 3 — app trên Pixel 6
@@ -366,7 +367,8 @@ Laptop chưa nối AP ESP32. Nối `SAEMS-farm-01`, kiểm tra laptop có IP
 ### `SSH log failed` hoặc `SQLite watch failed`
 
 `Logs/Db/Services` cần SSH tới Pi. Dùng `Watch` để kiểm tra dữ liệu qua HTTPS mà
-không cần SSH; hoặc sửa `-PiHost` thành địa chỉ Pi mà laptop truy cập được.
+không cần SSH. Kiểm tra Tailscale đã kết nối, hoặc truyền `-PiHost` là địa chỉ Pi mà
+laptop truy cập được. Bảng lỗi SSH: [ssh-access.md](../../docs/ssh-access.md).
 
 ### Battery không thấy BLE/AP hoặc firmware có vẻ không chạy liên tục
 
